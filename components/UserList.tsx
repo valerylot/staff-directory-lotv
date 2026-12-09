@@ -4,6 +4,7 @@ import { getUsers } from "@/lib/users";
 import { Users } from "@/types/users";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import UserCard from "./UserCard";
 
 const UserList = () => {
     const [staff, setStaff] = useState<Users[]>([]);
@@ -31,21 +32,10 @@ const UserList = () => {
 
 
   return (
-    <ul className="grid grid-cols-3 space-y-5 py-5">
+    <ul className="grid grid-cols-2 space-y-5 mx-10 gap-5">
       {
         staff.map((staff)=>(
-          <li key={staff.name} className="w-80 flex flex-col border rounded-md p-5 ml-20">
-            <Image
-              src="/blobmon.png"
-              alt="Image of blobmon"
-              width={96}
-              height={96}
-              className="h-25 w-25 rounded-md"
-            />
-            <span className="text-3xl">{staff.name}</span>
-            <span>Email: {staff.email}</span>
-            <span>Company: {staff.company.name}</span>
-          </li>
+          <UserCard key={staff.name} name={staff.name} email={staff.email} company={staff.company.name} />
         ))
       }
     </ul>
